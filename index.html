@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bot de Vendas - Do Zero Ao Lucro</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .chat-container {
+      background-color: #1e1e1e;
+      width: 95%;
+      max-width: 420px;
+      height: 80vh;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    }
+    .chat-box {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+    }
+    .message {
+      margin: 8px 0;
+      line-height: 1.4;
+    }
+    .bot {
+      color: #00ffcc;
+    }
+    .user {
+      color: #00aaff;
+      text-align: right;
+    }
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    button {
+      background-color: #00ffcc;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background-color: #00cca3;
+    }
+    input {
+      width: 95%;
+      padding: 8px;
+      border-radius: 8px;
+      border: none;
+      margin-top: 10px;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="chat-container">
+    <div class="chat-box" id="chat-box">
+      <div class="message bot">🤖 Olá! Bem-vindo(a)!</div>
+      <div class="message bot">Antes de começarmos, posso saber o seu nome?</div>
+      <input type="text" id="nameInput" placeholder="Digite seu nome..." onkeydown="if(event.key==='Enter') saveName()">
+    </div>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById('chat-box');
+    const nameInput = document.getElementById('nameInput');
+    let userName = "";
+
+    function saveName() {
+      const name = nameInput.value.trim();
+      if (!/^[A-Za-zÀ-ÿ ]{3,}$/.test(name)) {
+        appendMessage('bot', 'Hmm... esse nome parece inválido. Tente novamente 😅');
+        nameInput.value = '';
+        return;
+      }
+      userName = name;
+      appendMessage('user', name);
+      nameInput.remove();
+      setTimeout(() => {
+        appendMessage('bot', `Prazer, ${userName}! 😄`);
+        askInterest();
+      }, 600);
+    }
+
+    function askInterest() {
+      appendMessage('bot', 'O que você está buscando hoje?');
+      showOptions(['Renda extra 💰', 'Trabalhar em casa 🏠', 'Ganhar dinheiro online 🌐'], handleInterest);
+    }
+
+    function handleInterest(choice) {
+      appendMessage('user', choice);
+      setTimeout(() => {
+        appendMessage('bot', 'Perfeito! Acho que tenho algo que vai te ajudar muito 🔥');
+        showProduct();
+      }, 800);
+    }
+
+    function showProduct() {
+      appendMessage('bot', 'Apresento a você o <b>Do Zero Ao Lucro</b> 💼 — um guia prático para começar a ganhar dinheiro do zero, mesmo com pouco tempo e investimento.');
+      appendMessage('bot', '💰 <b>Preço:</b> R$22,90');
+      showOptions(['Finalizar compra 🛒', 'Quero saber mais 🤔'], handleProductChoice);
+    }
+
+    function handleProductChoice(choice) {
+      appendMessage('user', choice);
+      if (choice.includes('Finalizar')) {
+        appendMessage('bot', 'Perfeito! Você será redirecionado para a página de pagamento 🔗');
+        setTimeout(() => {
+          window.location.href = "https://pay.kirvano.com/466ee960-fad7-4d9b-bb9c-cdf03773fe33";
+        }, 1500);
+      } else {
+        appendMessage('bot', 'Esse guia mostra passo a passo como gerar renda usando apenas seu celular 📱. Ideal pra quem quer começar do zero!');
+        showOptions(['Finalizar compra 🛒', 'Voltar 🔙'], handleProductChoice);
+      }
+    }
+
+    function appendMessage(sender, text) {
+      const msg = document.createElement('div');
+      msg.classList.add('message', sender);
+      msg.innerHTML = text;
+      chatBox.appendChild(msg);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function showOptions(options, callback) {
+      const container = document.createElement('div');
+      container.classList.add('options');
+      options.forEach(option => {
+        const btn = document.createElement('button');
+        btn.textContent = option;
+        btn.onclick = () => {
+          container.remove();
+          callback(option);
+        };
+        container.appendChild(btn);
+      });
+      chatBox.appendChild(container);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+  </script>
+
+</body>
